@@ -22,10 +22,26 @@ Acquire third-party Agent Skills into the central repo (`~/dev/agent/skills`) th
    - Trigger collision: `sm_shared_keywords "<new-triggers>" "<existing-triggers>"`; overlap → warn.
    - **Relations ledger**: on similar/collision, run `sm_routing_lookup "$(sm_skills_repo)/ROUTING.md" <new> <counterpart>` (기존 관계 확인) → **ROUTING.md에 관계 항목 append를 제안**(행 자격: `백틱` 스킬명 2개+, 관계 1~2줄; 사용자 컨펌 후 쓰기). 관계는 registry digest에 넣지 않는다(digest=정체성만). 활성 스킬 description의 "Not for X — use Y" 1절은 런타임 분기 **캐시**로 별개 유지(서드파티 본문은 불변 — ROUTING.md에만).
    - On duplicate/similar, ask: continue / cancel / replace.
-5. **audit** — `sm_audit_check <skill.md>` (fix missing frontmatter); `sm_audit_invocation <skill.md> <upstream_dir>` → the **invocation name** (= place folder name; frontmatter `name` normalized).
-6. **place** — `sm_place <src> <invocation_name> [group] [license_file]`. Folder name = invocation name (rename). Group only in the source repo (e.g. `taste-skill/<name>`); third-party → carry LICENSE.
-7. **register** — `sm_register_upsert <name> source=… source_type=git|npm|local fork_commit=… license=… upstream_dir=… digest="…" trigger_keywords="…" scope=… link_mode=copy`.
-8. **link** — `sm_link <placed_dir> <invocation_name> <scope>` (scope `global` or `project:<path>`). **Flat, per-skill** — never link a group folder whole. If scope unspecified, recommend: always-useful → global; situational/variant → project or leave unlinked (token cost: each active skill's description is resident every session).
+5. **prove (A/B 게이트)** — dedup이 "**같은가**"를 봤으면, prove는 "**더 나은가**"를 본다.
+   새 스킬은 인컴번트를 이겨야 들인다. (근거: 사용량 0 ≠ 나쁨. "안 떠올려서"와 "무용"을
+   가르는 건 강제 A/B뿐. 지금 설치된 대부분은 이 관문을 안 거쳤다.)
+   - **인컴번트 지목**: dedup의 similar/distinct 판정에서 경쟁 상대를 정한다. 완전 신규
+     능력이면 baseline = **freehand**(스킬 없이 나).
+   - **A/B (visigner 팬아웃 패턴)**: 대표 과제 하나에 스킬 有/無(또는 vs 인컴번트)를
+     **격리 서브에이전트**로 동시 생성 → 결과 비교. 서로의 산출·존재를 모르게 격리.
+   - **티어드**: ①자명한 승리·저비용 → **quick**(이게 지금 하는 것보다 나을까 한 번 되물음,
+     서브에이전트 생략) ②진지한 후보·대체재 → **full-ab** ③**판단·프로세스형**(mandela·
+     ssotchk류, 산출물 비교 불가) → **forced-real**(그 스킬의 실전 상황에서 강제 사용 vs
+     freehand, 결과가 달라지나 — 억지 시험문제 말고 실제/시뮬 상황에서).
+   - **판정 → 기록**: install / reject / dormant + 증거 1줄을 `$(sm_skills_repo)/PROVE-LOG.md`
+     에 append. **기각도 기록**(negatives-as-corpus → 유사 스킬 재테스트 면제).
+   - **reject면 여기서 멈춘다** (place/register/link 없음). dormant면 place·register하되 link 생략.
+   - ⚠ **소급**(기존 미사용 스킬)은 여기서 배치로 안 태운다 — 사용 텔레메트리로 후보만 뽑고,
+     그 스킬의 **실전 상황이 올 때 하나씩** prove. 억지 배치 테스트는 신뢰도가 낮다.
+6. **audit** — `sm_audit_check <skill.md>` (fix missing frontmatter); `sm_audit_invocation <skill.md> <upstream_dir>` → the **invocation name** (= place folder name; frontmatter `name` normalized).
+7. **place** — `sm_place <src> <invocation_name> [group] [license_file]`. Folder name = invocation name (rename). Group only in the source repo (e.g. `taste-skill/<name>`); third-party → carry LICENSE.
+8. **register** — `sm_register_upsert <name> source=… source_type=git|npm|local fork_commit=… license=… upstream_dir=… digest="…" trigger_keywords="…" scope=… link_mode=copy`.
+9. **link** — `sm_link <placed_dir> <invocation_name> <scope>` (scope `global` or `project:<path>`). **Flat, per-skill** — never link a group folder whole. If scope unspecified, recommend: always-useful → global; situational/variant → project or leave unlinked (token cost: each active skill's description is resident every session).
 
 ## Recommend (project → owned skills)
 
