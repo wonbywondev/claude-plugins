@@ -25,6 +25,9 @@ Acquire third-party Agent Skills into the central repo (`~/dev/agent/skills`) th
 5. **prove (A/B 게이트)** — dedup이 "**같은가**"를 봤으면, prove는 "**더 나은가**"를 본다.
    새 스킬은 인컴번트를 이겨야 들인다. (근거: 사용량 0 ≠ 나쁨. "안 떠올려서"와 "무용"을
    가르는 건 강제 A/B뿐. 지금 설치된 대부분은 이 관문을 안 거쳤다.)
+   - **⚠ 사용자와 함께 한다 (자율 판정 금지).** ①스킬의 기능·용도 브리핑 → ②A/B 설계·과정·
+     결과를 사용자가 보게 → ③판정은 사용자와 같이. author≠verifier: 만든 내가 혼자 채점하면
+     내가 원하는 결론을 확인하게 된다(mandela leakage). 사용자가 verifier다.
    - **인컴번트 지목**: dedup의 similar/distinct 판정에서 경쟁 상대를 정한다. 완전 신규
      능력이면 baseline = **freehand**(스킬 없이 나).
    - **A/B (visigner 팬아웃 패턴)**: 대표 과제 하나에 스킬 有/無(또는 vs 인컴번트)를
