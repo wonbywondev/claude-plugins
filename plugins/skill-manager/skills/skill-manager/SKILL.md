@@ -33,9 +33,12 @@ Acquire third-party Agent Skills into the central repo (`~/dev/agent/skills`) th
      서브에이전트 생략) ②진지한 후보·대체재 → **full-ab** ③**판단·프로세스형**(mandela·
      ssotchk류, 산출물 비교 불가) → **forced-real**(그 스킬의 실전 상황에서 강제 사용 vs
      freehand, 결과가 달라지나 — 억지 시험문제 말고 실제/시뮬 상황에서).
-   - **판정 → 기록**: install / reject / dormant + 증거 1줄을 `$(sm_skills_repo)/PROVE-LOG.md`
-     에 append. **기각도 기록**(negatives-as-corpus → 유사 스킬 재테스트 면제).
-   - **reject면 여기서 멈춘다** (place/register/link 없음). dormant면 place·register하되 link 생략.
+   - **판정 4종 → 기록**: install / **fuse** / dormant / reject + 증거 1줄을
+     `$(sm_skills_repo)/PROVE-LOG.md`에 append. **기각도 기록**(negatives-as-corpus → 재테스트 면제).
+     - **fuse**(융합): 통째 install도 reject도 아니다 — 챌린저가 진 대부분은 버리되 **이긴
+       한 조각(방법론·특정 규칙)만 인컴번트에 이식**한다. 무엇을 이식했는지 기록. (예: visigner는
+       reject였지만 명조 register·컬러필드 원칙은 taste에 fuse했어야 했다.) 승자독식을 피한다.
+   - **reject/fuse면 스킬을 안 들인다** (place/register/link 없음). dormant면 place·register하되 link 생략.
    - ⚠ **소급**(기존 미사용 스킬)은 여기서 배치로 안 태운다 — 사용 텔레메트리로 후보만 뽑고,
      그 스킬의 **실전 상황이 올 때 하나씩** prove. 억지 배치 테스트는 신뢰도가 낮다.
 6. **audit** — `sm_audit_check <skill.md>` (fix missing frontmatter); `sm_audit_invocation <skill.md> <upstream_dir>` → the **invocation name** (= place folder name; frontmatter `name` normalized).
