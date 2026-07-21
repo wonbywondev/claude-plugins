@@ -12,6 +12,7 @@ ctx7	library docs,api reference,documentation,sdk usage	rules/context7.md
 langfuse-cli	llm observability,tracing,prompt management,evals,langfuse	knowledge/console/langfuse-cli.md
 excalidraw-cli	diagram,whiteboard,sketch,excalidraw	knowledge/console/excalidraw-cli.md
 browser-use	browser automation,navigate,form fill,screenshot,scrape	knowledge/libraries/browser-use.md
+aside	browser agent,logged-in web,web task automation,browser session,dashboard,mcp browser
 insane-search	bypass blocked,fetch,waf,twitter,reddit,youtube,scrape
 gh	github,pull request,issue,repo,release
 yt-dlp	download video,youtube,subtitles,media
