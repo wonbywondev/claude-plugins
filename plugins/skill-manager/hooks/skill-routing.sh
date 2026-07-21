@@ -19,6 +19,12 @@ ledger="$(sm_skills_repo)/ROUTING.md"
 rel=$(sm_routing_lookup "$ledger" "$base")
 [ -n "$rel" ] || exit 0
 
+# 반증 A 계측(2026-07-22): 관계 주입 발화 기록. skill-preflight.log(FIRE)와 대조해
+# "preflight가 고른 스킬을 routing이 우회시킨" 후보를 판별한다. 주입≠우회이므로 후보일 뿐.
+printf '%s\tINJECT\t%s\t%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$base" \
+  "$(printf '%s' "$rel" | head -1 | cut -c1-80 | tr '\n' ' ')" \
+  >> "$HOME/.claude/hooks/skill-routing.log" 2>/dev/null || true
+
 jq -n --arg ctx "[skill-routing] \`$base\` 관계(원장 ROUTING.md):
 $rel
 → 위 조합·경계·순서를 이 스킬 실행에 반영하라." '{
