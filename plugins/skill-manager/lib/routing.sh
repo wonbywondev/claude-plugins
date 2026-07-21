@@ -27,9 +27,10 @@ sm_routing_lookup() {
 sm_routing_lint() {
   local file="$1" repo="$2" extra="${3:-}" avail para names n name head
   [ -f "$file" ] || return 0
-  # enumerate via _sm_skill_dirs (flat + group leaves + cohesive roots) — a bare -d check
-  # misses group leaves like taste-skill/design-taste-frontend.
-  avail=$(_sm_skill_dirs "$repo" | while IFS= read -r d; do [ -n "$d" ] && basename "$d"; done)
+  # Existence check spans central repo + global/Orca symlinks + local plugin skills, so plugin
+  # skills (skill-manager, call-it-a-day) and symlinked ones (orca-cli, orchestration) don't false-flag.
+  # Non-skill references (MCP plugins like serena) stay via the extra_names_csv whitelist.
+  avail=$(_sm_lint_known_names "$repo")
   awk 'BEGIN{RS=""; ORS="\x1e"} /^- /' "$file" | while IFS= read -r -d $'\x1e' para; do
     names=$(printf '%s' "$para" | grep -oE '`[^`]+`' | tr -d '`' | sort -u)
     n=$(printf '%s\n' "$names" | grep -c . || true)

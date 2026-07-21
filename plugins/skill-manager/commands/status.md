@@ -33,11 +33,11 @@ Also cross-check: skills in the registry whose symlink is missing or dangling, a
 
 ```bash
 source "${CLAUDE_PLUGIN_ROOT}/lib/routing.sh"
-sm_routing_lint "$(sm_skills_repo)/ROUTING.md" "$(sm_skills_repo)" "call-it-a-day,serena,orca-cli,orchestration,computer-use"
+sm_routing_lint "$(sm_skills_repo)/ROUTING.md" "$(sm_skills_repo)" "serena"
 ```
 
 - 출력: `missing:<이름>`(원장에 있는데 스킬 실물 없음 — 리네임/제거 시 원장 부패) / `single:<행>`(이름 1개짜리 행 = 재설명, 행 자격 위반). **빈 출력 = clean.**
-- extra 목록(셋째 인자) = repo 밖에 사는 플러그인 스킬들. 새 플러그인 스킬을 원장에 등재하면 여기도 추가.
+- extra 목록(셋째 인자) = **진짜 스킬이 아닌 참조만** (예: `serena` = MCP 플러그인, SKILL.md 없음). 실존 스킬은 이제 `_sm_lint_known_names`가 3소스(중앙저장소+글로벌/Orca 심링크+로컬 플러그인 skills)에서 자동 열거하므로 **플러그인 스킬을 extra에 손으로 넣을 필요 없음**(2026-07-22, lint 사각 근본수정).
 
 ## 사용 통계 (sm_usage)
 

@@ -41,6 +41,26 @@ sm_list_skills() {
   _sm_skill_dirs "${1:-}" | while IFS= read -r d; do [ -n "$d" ] && basename "$d"; done | sort
 }
 
+# Known skill names for lint existence-check (WIDER than sm_list_skills, lint-only).
+# _sm_skill_dirs sees only the central repo, so plugin skills (claude-plugins/plugins/*/skills/*)
+# and global/Orca symlinks (~/.claude/skills/*) get false missing: flags in routing lint.
+# Union three real sources so ROUTING.md backticked names resolve. Do NOT use for acquire/recommend
+# (those must only offer the central repo). Plugin root = parent of this plugin's CLAUDE_PLUGIN_ROOT,
+# overridable via SC_PLUGIN_SKILLS_ROOT (tests).
+_sm_lint_known_names() {
+  local repo="${1:-$(sm_skills_repo)}" proot
+  {
+    sm_list_skills "$repo"                                  # central repo (agent/skills)
+    ls -1 "$(sm_global_dir)" 2>/dev/null                   # ~/.claude/skills (global + Orca symlinks)
+    proot="${SC_PLUGIN_SKILLS_ROOT:-}"
+    [ -z "$proot" ] && [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && proot="$(dirname "$CLAUDE_PLUGIN_ROOT")"
+    if [ -n "$proot" ] && [ -d "$proot" ]; then            # local plugins: */skills/<skill>/SKILL.md
+      find -L "$proot" -maxdepth 4 -name SKILL.md -path '*/skills/*' 2>/dev/null \
+        | while IFS= read -r f; do basename "$(dirname "$f")"; done
+    fi
+  } | sort -u
+}
+
 # ─── Logging / guards ───
 sm_log() { echo "[skill-manager] $*" >&2; }
 sm_die() { echo "[skill-manager] ERROR: $*" >&2; return 1; }
