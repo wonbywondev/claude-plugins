@@ -97,3 +97,23 @@ cad_compass_stale() {
   done < <(_cad_source_files "$proj")
   if [ "$ns" -gt "$nc" ]; then echo "stale"; else echo "fresh"; fi
 }
+
+# cad_readme_stale <project_dir> → stale | fresh | none | bad-path
+# 완화판(2026-08-28): 소스가 README.md보다 최신이어도, 간격 ≥7일 또는 README 이후 커밋 ≥10일 때만 stale.
+# (compass와 달리 모든 코드 변경이 README를 낡게 만들지 않는다 — mtime 단순비교는 오탐 과다.)
+cad_readme_stale() {
+  local proj="$1" f m rmt ns=0 gap commits=0
+  [ -d "$proj" ] || { echo "bad-path"; return; }
+  [ -f "$proj/README.md" ] || { echo "none"; return; }
+  rmt=$(_cad_mtime "$proj/README.md")
+  while IFS= read -r f; do
+    [ "$f" = "$proj/README.md" ] && continue
+    m=$(_cad_mtime "$f"); [ "${m:-0}" -gt "$ns" ] && ns=$m
+  done < <(_cad_source_files "$proj")
+  [ "$ns" -le "${rmt:-0}" ] && { echo "fresh"; return; }
+  gap=$(( ns - rmt ))
+  if git -C "$proj" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    commits=$(git -C "$proj" rev-list --count HEAD --since="$(date -r "$rmt" '+%Y-%m-%d %H:%M:%S' 2>/dev/null)" 2>/dev/null || echo 0)
+  fi
+  if [ "$gap" -ge 604800 ] || [ "${commits:-0}" -ge 10 ]; then echo "stale"; else echo "fresh"; fi
+}

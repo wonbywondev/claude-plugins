@@ -75,8 +75,15 @@ if [ "${BASH_SOURCE[0]:-$0}" = "${0}" ]; then
   cg_branch_skip "$cwd" "$(git -C "${cwd:-.}" rev-parse --abbrev-ref HEAD 2>/dev/null)" && exit 0
   cue=no; cg_stop_cue "$(cg_last_user_text "$tr")" && cue=yes
   stale=$(cad_compass_stale "${cwd:-/nonexistent-xyz}")
+  # README 완화판 (2026-08-28): stale이어도 차단하지 않고 안내 한 줄만.
+  rnote=""
+  [ "$(cad_readme_stale "${cwd:-/nonexistent-xyz}")" = "stale" ] && \
+    rnote="[readme] README.md가 소스 최신 변경보다 7일/10커밋 이상 뒤처져 있다(안내·비차단). 사용법·구조·명령이 바뀌었으면 README 갱신을 검토하라 — 내부 구현만 바뀐 거면 무시해도 된다."
   if [ "$(cg_decide "$stop_active" "$stale" "$cue")" = "block" ]; then
-    jq -n --arg r "$(cg_reason)" '{decision:"block", reason:$r}'
+    jq -n --arg r "$(cg_reason)${rnote:+
+$rnote}" '{decision:"block", reason:$r}'
+  elif [ -n "$rnote" ] && [ "$stop_active" != "true" ]; then
+    jq -n --arg m "$rnote" '{systemMessage:$m}'
   fi
   exit 0
 fi
